@@ -4,7 +4,6 @@ from src.home import Home
 from src.details_diag import DetailDiagnosis
 from src.crop_gambar import CropGambar
 from services.scanning import Scanning
-from components.components import Components
 
 
 @ft.component
@@ -69,8 +68,7 @@ def ScanningView():
 @ft.component
 def CropView():
     page = ft.context.page
-    components = Components()
-    ui_crop = CropGambar(page, components.img_data)
+    ui_crop = CropGambar(page)
     return ft.View(
         route="/crop",
         controls=[
