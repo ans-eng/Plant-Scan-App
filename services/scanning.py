@@ -1,14 +1,17 @@
 import flet as ft
 import flet_camera as fc
-import base64
+from pathlib import Path
 from PIL import Image, ImageOps
 from io import BytesIO
 from services.pilih_gambar import PilihGambar
+from services.prediksi import Prediksi
 
 class Scanning:
     def __init__(self):
         self.cameras = None
+        self.path = Path(__file__).parent.parent
         self.pilih_gambar = PilihGambar()
+        self.predict = Prediksi()
         self.preview = fc.Camera(
             expand=True,
             col={"sm":6, "md":6,"lg":6},
@@ -141,8 +144,8 @@ class Scanning:
                     method=Image.Resampling.LANCZOS,
                     centering=(0.5, 0.5)
                 )
-                data.save("/home/galis/Downloads/img.png")
-                
+                data.save(f"{self.path}/assets/data/img_pred.png")
+                self.predict.prediksi()
                 self.go_to_diagnosis()
         except RuntimeError:
             return

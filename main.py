@@ -1,8 +1,6 @@
 import flet as ft
-import asyncio
 from src.home import Home
 from src.details_diag import DetailDiagnosis
-from src.crop_gambar import CropGambar
 from services.scanning import Scanning
 
 
@@ -68,12 +66,9 @@ def ScanningView():
 @ft.component
 def CropView():
     page = ft.context.page
-    ui_crop = CropGambar(page)
     return ft.View(
         route="/crop",
-        controls=[
-            ui_crop.panel
-        ],
+        controls=[],
         padding=0,
         bgcolor="#363636"
     )
