@@ -146,7 +146,7 @@ class Scanning:
                 )
                 data.save(f"{self.path}/assets/data/img_pred.png")
                 self.predict.prediksi()
-                self.go_to_diagnosis()
+                # self.go_to_diagnosis()
         except RuntimeError:
             return
 

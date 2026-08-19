@@ -3,6 +3,7 @@ import flet as ft
 import tensorflow as tf
 import ai_edge_litert.interpreter as litert
 from pathlib import Path
+from database.database import fetch_one
 
 class Prediksi:
     def __init__(self):
@@ -35,6 +36,9 @@ class Prediksi:
         output_data = interpreter.get_tensor(output_details[0]['index'])
         predicted_class_idx = np.argmax(output_data[0])
         confidence = output_data[0][predicted_class_idx] * 100
+        label = " ".join(class_names[predicted_class_idx].split("_"))
 
-        print(f"Hasil Prediksi : {class_names[predicted_class_idx]}")
+        print(f"Hasil Prediksi : {label}")
         print(f"Keyakinan      : {confidence:.2f}%")
+
+        ft.context.page.navigate(f"/diagnosis/{label}")

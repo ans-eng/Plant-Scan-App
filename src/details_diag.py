@@ -2,12 +2,14 @@ import flet as ft
 
 
 class DetailDiagnosis:
-    def __init__(self, page: ft.Page):
+    def __init__(self, page: ft.Page, data):
         self.page = page
+        self.data = data
+        print(self.data)
 
         self.panel = ft.Container(
             image=ft.DecorationImage(
-                src="images/images.jpeg",
+                src="data/img_pred.png",
                 fit=ft.BoxFit.COVER
             ),
             expand=True,
@@ -21,12 +23,14 @@ class DetailDiagnosis:
                         content=ft.Row(
                             controls=[
                                 ft.Text(
-                                    value="Jenis Diagnosa",
+                                    value=f"{self.data[0]['Penyakit']}",
                                     weight=ft.FontWeight.BOLD,
+                                    no_wrap=False,
+                                    expand=True,
                                     size=30
                                 ),
                                 ft.Image(
-                                    src="images/images.jpeg",
+                                    src="data/img_pred.png",
                                     width=100,
                                     height=150
                                 )
@@ -65,14 +69,71 @@ class DetailDiagnosis:
                                 color="#000000"
                             ),
                             ft.Text(
-                                value="Times new roman dolor emit asdnn asdnnasd asdjjasd  asdahdadhasd asdhasdhad",
+                                value=f"{self.data[0]['Deskripsi']}",
                                 color="#000000",
                                 size=16,
                             )
                         ],
                     ),
                     margin=ft.Margin(bottom=30)
-                ) for i in range(5)
+                ),
+                ft.Container(
+                    content=ft.Column(
+                        controls=[
+                            ft.Text(
+                                value="Gejala",
+                                size=28,
+                                font_family="helvetica",
+                                weight=ft.FontWeight.W_800,
+                                color="#000000"
+                            ),
+                            ft.Text(
+                                value=f"{self.data[0]['Gejala']}",
+                                color="#000000",
+                                size=16,
+                            )
+                        ],
+                    ),
+                    margin=ft.Margin(bottom=30)
+                ),
+                ft.Container(
+                    content=ft.Column(
+                        controls=[
+                            ft.Text(
+                                value="Penyebab",
+                                size=28,
+                                font_family="helvetica",
+                                weight=ft.FontWeight.W_800,
+                                color="#000000"
+                            ),
+                            ft.Text(
+                                value=f"{self.data[0]['Penyebab']}",
+                                color="#000000",
+                                size=16,
+                            )
+                        ],
+                    ),
+                    margin=ft.Margin(bottom=30)
+                ),
+                ft.Container(
+                    content=ft.Column(
+                        controls=[
+                            ft.Text(
+                                value="Solusi",
+                                size=28,
+                                font_family="helvetica",
+                                weight=ft.FontWeight.W_800,
+                                color="#000000"
+                            ),
+                            ft.Text(
+                                value=f"{self.data[0]['Solusi']}",
+                                color="#000000",
+                                size=16,
+                            )
+                        ],
+                    ),
+                    margin=ft.Margin(bottom=30)
+                )
             ],
             expand=True
         )

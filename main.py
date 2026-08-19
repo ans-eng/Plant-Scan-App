@@ -1,7 +1,9 @@
 import flet as ft
+from urllib.parse import unquote
 from src.home import Home
 from src.details_diag import DetailDiagnosis
 from services.scanning import Scanning
+from database.database import fetch_one
 
 
 @ft.component
@@ -63,23 +65,15 @@ def ScanningView():
         padding=0
     )
 
-@ft.component
-def CropView():
-    page = ft.context.page
-    return ft.View(
-        route="/crop",
-        controls=[],
-        padding=0,
-        bgcolor="#363636"
-    )
-
 
 @ft.component
 def DiagnosisView():
+    param = ft.use_route_params()
     page = ft.context.page
-    ui_diagnosis = DetailDiagnosis(page)
+    data = [dict(data) for data in fetch_one((unquote(param["name"]),))]
+    ui_diagnosis = DetailDiagnosis(page, data)
     return ft.View(
-        route="/diagnosis",
+        route=f"/diagnosis/{param['name']}",
         appbar=ft.AppBar(
             title=ft.Text(
                 value="Diagnosis",
@@ -105,13 +99,9 @@ def App():
                         component=ScanningView,
                     ),
                     ft.Route(
-                        path="diagnosis",
+                        path="diagnosis/:name",
                         component=DiagnosisView,
-                    ),
-                    ft.Route(
-                        path="crop",
-                        component=CropView,
-                    ),
+                    )
                 ],
             ),
         ],
