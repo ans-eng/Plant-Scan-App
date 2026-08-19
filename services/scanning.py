@@ -1,5 +1,6 @@
 import flet as ft
 import flet_camera as fc
+from state import state
 from pathlib import Path
 from PIL import Image, ImageOps
 from io import BytesIO
@@ -137,6 +138,7 @@ class Scanning:
         try:
             if not await self.init_camera():
                 data = await self.preview.take_picture()
+                state.img_data = data
                 data = Image.open(BytesIO(data))
                 data = ImageOps.fit(
                     data,

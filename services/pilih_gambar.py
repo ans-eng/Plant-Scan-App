@@ -1,4 +1,5 @@
 import flet as ft
+from state import state
 from io import BytesIO
 from PIL import Image
 from pathlib import Path
@@ -22,6 +23,7 @@ class PilihGambar:
             if file:
                 img = Image.open(BytesIO(file[0].bytes))
                 img.save(f"{self.path}/assets/data/img_pred.png")
+                state.img_data = file[0].bytes
                 self.predict.prediksi()
                 # ft.context.page.navigate("/diagnosis")
         except Exception as e:

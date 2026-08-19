@@ -1,15 +1,16 @@
 import flet as ft
+import base64
+from state import state
 
 
 class DetailDiagnosis:
     def __init__(self, page: ft.Page, data):
         self.page = page
         self.data = data
-        print(self.data)
 
         self.panel = ft.Container(
             image=ft.DecorationImage(
-                src="data/img_pred.png",
+                src=base64.b64encode(state.img_data).decode(),
                 fit=ft.BoxFit.COVER
             ),
             expand=True,
@@ -30,7 +31,7 @@ class DetailDiagnosis:
                                     size=30
                                 ),
                                 ft.Image(
-                                    src="data/img_pred.png",
+                                    src=base64.b64encode(state.img_data).decode(),
                                     width=100,
                                     height=150
                                 )
