@@ -1,6 +1,7 @@
 import flet as ft
 from urllib.parse import unquote
 from src.home import Home
+from state import state
 from src.details_diag import DetailDiagnosis
 from services.scanning import Scanning
 from database.database import fetch_one
@@ -44,6 +45,8 @@ def HomeView():
 
 @ft.component
 def ScanningView():
+    param = ft.use_route_params()
+    state.jenis_tanaman = param["jenis"]
     page = ft.context.page
     ui_scanning = Scanning()
 
@@ -57,7 +60,7 @@ def ScanningView():
     page.run_task(run)
 
     return ft.View(
-        route="/scan",
+        route=f"/scan/{param['jenis']}",
         controls=[
             ui_scanning.panel,
         ],
@@ -95,7 +98,7 @@ def App():
                 component=HomeView,
                 children=[
                     ft.Route(
-                        path="scan",
+                        path="scan/:jenis",
                         component=ScanningView,
                     ),
                     ft.Route(

@@ -1,6 +1,7 @@
 import flet as ft
 import os
 from dotenv import load_dotenv
+from state import state
 
 load_dotenv()
 
@@ -57,7 +58,7 @@ class Home:
                                         border_radius=ft.border_radius.BorderRadius.all(8),
                                         expand=False,
                                         padding=10,
-                                        on_click=self.go_to_scan,
+                                        on_click=lambda e: self.go_to_scan(e, "jackfruit"),
                                         on_hover=ft.MouseCursor.CLICK,
                                         content=ft.Image(
                                             src=f"icons/jackfruit.png",
@@ -84,7 +85,7 @@ class Home:
                                         border=ft.border.Border.all(2, "#82b366"),
                                         border_radius=ft.border_radius.BorderRadius.all(8),
                                         expand=False,
-                                        on_click=self.go_to_scan,
+                                        on_click=lambda e: self.go_to_scan(e, "guava"),
                                         on_hover=ft.MouseCursor.CLICK,
                                         content=ft.Image(
                                             src="icons/fruit.png",
@@ -113,7 +114,7 @@ class Home:
                                         col={"xs":4, "sm":3},
                                         border_radius=ft.border_radius.BorderRadius.all(8),
                                         expand=False,
-                                        on_click=self.go_to_scan,
+                                        on_click=lambda e: self.go_to_scan(e, "mango"),
                                         on_hover=ft.MouseCursor.CLICK,
                                         content=ft.Image(
                                             src="icons/mango.png",
@@ -142,7 +143,7 @@ class Home:
                                         col={"xs":4, "sm":3},
                                         border_radius=ft.border_radius.BorderRadius.all(8),
                                         expand=False,
-                                        on_click=self.go_to_scan,
+                                        on_click=lambda e: self.go_to_scan(e, "olive"),
                                         on_hover=ft.MouseCursor.CLICK,
                                         content=ft.Image(
                                             src="icons/olives.png",
@@ -182,7 +183,7 @@ class Home:
                     mouse_cursor=ft.MouseCursor.CLICK
                 ),
                 height=50,
-                on_click=self.go_to_scan
+                on_click=lambda e: self.go_to_scan(e)
             ),
             alignment=ft.alignment.Alignment.CENTER
         )
@@ -199,9 +200,9 @@ class Home:
         self.panel.controls = [self.body_contain]
         self.panel.scroll = ft.ScrollMode.HIDDEN
 
-    def go_to_scan(self):
+    def go_to_scan(self, e, jenis_tanaman: str| None = None):
         if self.page.web or str(self.page.platform).split(".")[1].lower() in ("android", "ios"):
-            ft.context.page.navigate("/scan")
+            ft.context.page.navigate(f"/scan/{jenis_tanaman}")
         else:
             self.page.show_dialog(
                 ft.AlertDialog(

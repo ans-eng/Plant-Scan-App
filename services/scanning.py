@@ -10,6 +10,7 @@ from services.prediksi import Prediksi
 class Scanning:
     def __init__(self):
         self.cameras = None
+        self.jenis_tanaman = state.jenis_tanaman
         self.path = Path(__file__).parent.parent
         self.pilih_gambar = PilihGambar()
         self.predict = Prediksi()
@@ -138,7 +139,6 @@ class Scanning:
         try:
             if not await self.init_camera():
                 data = await self.preview.take_picture()
-                state.img_data = data
                 data = Image.open(BytesIO(data))
                 data = ImageOps.fit(
                     data,
@@ -147,10 +147,9 @@ class Scanning:
                     centering=(0.5, 0.5)
                 )
                 data.save(f"{self.path}/assets/data/img_pred.png")
-                self.predict.prediksi()
-                # self.go_to_diagnosis()
+                with open(f"{self.path}/assets/data/img_pred.png", "rb") as f:
+                    data = f.read()
+                state.img_data = data
+                self.predict.prediksi(self.jenis_tanaman)
         except RuntimeError:
             return
-
-    def go_to_diagnosis(self):
-        ft.context.page.navigate("/diagnosis")
