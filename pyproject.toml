@@ -1,2 +1,27 @@
+[project]
+name = "PlantScan App"
+version = "1.0.0"
+requires-python = ">=3.10"
+dependencies = ["flet==0.86.3", "flet-camera==0.86.3", "pillow==12.3.0", "urllib3==2.7.0", "onnxruntime==1.29.0", "numpy==2.5.1", "python-dotenv==1.2.2"]
+
 [tool.flet]
 assets_dir = "assets"
+icon = "assets/icons/fruits.png"
+copyright = "Copyright (C) 2026 by M.Galis Ansori"
+platforms = ["ios", "android"]
+org = "com.galis"
+product = "plantscan app"
+
+[dependency-groups]
+dev = ["flet-cli", "flet-desktop", "flet-web"]
+
+[tool.flet.android]
+splash = "assets/icons/fruits.png"
+
+[tool.flet.android.permission]
+"android.permission.CAMERA" = true
+"android.permission.RECORD_AUDIO" = true
+
+[tool.flet.ios.info]
+NSCameraUsageDescription = "Some message to describe why you need this permission..."
+NSMicrophoneUsageDescription = "Some message to describe why you need this permission..."

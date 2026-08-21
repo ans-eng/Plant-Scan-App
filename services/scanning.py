@@ -150,6 +150,6 @@ class Scanning:
                 with open(f"{self.path}/assets/data/img_pred.png", "rb") as f:
                     data = f.read()
                 state.img_data = data
-                self.predict.prediksi(self.jenis_tanaman)
+                self.predict.run(self.jenis_tanaman)
         except RuntimeError:
             return
