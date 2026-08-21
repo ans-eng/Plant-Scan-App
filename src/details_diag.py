@@ -7,6 +7,8 @@ class DetailDiagnosis:
     def __init__(self, page: ft.Page, data):
         self.page = page
         self.data = data
+        self.warna = "#FF0000" if "Tinggi" in self.data[0]["tingkat_urgensi"] else "#FFAF02" \
+        if "Sedang" in self.data[0]["tingkat_urgensi"] else "#4ECC14"
 
         self.panel = ft.Container(
             image=ft.DecorationImage(
@@ -23,17 +25,37 @@ class DetailDiagnosis:
                     ft.Container(
                         content=ft.Row(
                             controls=[
-                                ft.Text(
-                                    value=f"{self.data[0]['Penyakit']}",
-                                    weight=ft.FontWeight.BOLD,
-                                    no_wrap=False,
-                                    expand=True,
-                                    size=30
+                                ft.Container(
+                                    content=ft.Column(
+                                        controls=[
+                                            ft.Text(
+                                                value=f"{self.data[0]['penyakit']}",
+                                                weight=ft.FontWeight.BOLD,
+                                                expand=True,
+                                                size=30
+                                            ),
+                                            ft.Container(
+                                                content=ft.Text(
+                                                    value="Prioritas: ",
+                                                    spans=[
+                                                        ft.TextSpan(
+                                                            text=f"{self.data[0]['tingkat_urgensi']}",
+                                                            style=ft.TextStyle(
+                                                                bgcolor=self.warna,
+                                                            )
+                                                        )
+                                                    ],
+                                                )
+                                            )
+                                        ]
+                                    ),
+                                    expand=True
                                 ),
                                 ft.Image(
                                     src=base64.b64encode(state.img_data).decode(),
                                     width=100,
-                                    height=150
+                                    height=150,
+                                    border_radius=ft.border_radius.BorderRadius.all(9)
                                 )
                             ],
                             alignment=ft.MainAxisAlignment.SPACE_BETWEEN,
@@ -63,14 +85,14 @@ class DetailDiagnosis:
                     content=ft.Column(
                         controls=[
                             ft.Text(
-                                value="Deskripsi",
+                                value="Deskripsi Fisiologis",
                                 size=28,
                                 font_family="helvetica",
                                 weight=ft.FontWeight.W_800,
                                 color="#000000"
                             ),
                             ft.Text(
-                                value=f"{self.data[0]['Deskripsi']}",
+                                value=f"{self.data[0]['deskripsi_fisiologis']}",
                                 color="#000000",
                                 size=16,
                             )
@@ -89,7 +111,7 @@ class DetailDiagnosis:
                                 color="#000000"
                             ),
                             ft.Text(
-                                value=f"{self.data[0]['Gejala']}",
+                                value=f"{self.data[0]['gejala']}",
                                 color="#000000",
                                 size=16,
                             )
@@ -101,14 +123,14 @@ class DetailDiagnosis:
                     content=ft.Column(
                         controls=[
                             ft.Text(
-                                value="Penyebab",
+                                value="Penyebab Utama",
                                 size=28,
                                 font_family="helvetica",
                                 weight=ft.FontWeight.W_800,
                                 color="#000000"
                             ),
                             ft.Text(
-                                value=f"{self.data[0]['Penyebab']}",
+                                value=f"{self.data[0]['penyebab_utama']}",
                                 color="#000000",
                                 size=16,
                             )
@@ -120,21 +142,78 @@ class DetailDiagnosis:
                     content=ft.Column(
                         controls=[
                             ft.Text(
-                                value="Solusi",
+                                value="Tindakan Pencegahan",
                                 size=28,
                                 font_family="helvetica",
                                 weight=ft.FontWeight.W_800,
                                 color="#000000"
                             ),
                             ft.Text(
-                                value=f"{self.data[0]['Solusi']}",
+                                value=f"{self.data[0]['tindakan_pencegahan']}",
                                 color="#000000",
                                 size=16,
                             )
                         ],
                     ),
                     margin=ft.Margin(bottom=30)
-                )
+                ),
+                ft.Container(
+                    content=ft.Column(
+                        controls=[
+                            ft.Text(
+                                value="Rekomendasi Pengobatan & Pengelolaan",
+                                size=28,
+                                font_family="helvetica",
+                                weight=ft.FontWeight.W_800,
+                                color="#000000"
+                            ),
+                            ft.Text(
+                                value=f"{self.data[0]['pengobatan']}",
+                                color="#000000",
+                                size=16,
+                            )
+                        ],
+                    ),
+                    margin=ft.Margin(bottom=30)
+                ),
+                ft.Container(
+                    content=ft.Column(
+                        controls=[
+                            ft.Text(
+                                value="Rekomendasi Produk/Bahan Aktif",
+                                size=28,
+                                font_family="helvetica",
+                                weight=ft.FontWeight.W_800,
+                                color="#000000"
+                            ),
+                            ft.Text(
+                                value=f"{self.data[0]['bahan_aktif']}",
+                                color="#000000",
+                                size=16,
+                            )
+                        ],
+                    ),
+                    margin=ft.Margin(bottom=30)
+                ),
+                ft.Container(
+                    content=ft.Column(
+                        controls=[
+                            ft.Text(
+                                value="Ambang Tindakan",
+                                size=28,
+                                font_family="helvetica",
+                                weight=ft.FontWeight.W_800,
+                                color="#000000"
+                            ),
+                            ft.Text(
+                                value=f"{self.data[0]['ambang_tindakan']}",
+                                color="#000000",
+                                size=16,
+                            )
+                        ],
+                    ),
+                    margin=ft.Margin(bottom=30)
+                ),
             ],
             expand=True
         )
