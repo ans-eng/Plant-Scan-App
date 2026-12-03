@@ -164,3 +164,7 @@ Kontribusi sangat terbuka untuk pengembangan aplikasi ini ke depannya (seperti p
 5. Buat *Pull Request*.
 
 ---
+
+## 📄 Lisensi
+
+Didistribusikan di bawah Lisensi MIT. Lihat `LICENSE` untuk informasi lebih lanjut.
