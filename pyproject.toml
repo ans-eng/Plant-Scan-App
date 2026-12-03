@@ -6,7 +6,7 @@ dependencies = ["flet==0.86.3", "flet-camera==0.86.3", "pillow==12.2.0", "urllib
 
 [tool.flet]
 assets_dir = "assets"
-icon = "assets/icons/fruits.png"
+icon = "icons/fruits.png"
 copyright = "Copyright (C) 2026 by M.Galis Ansori"
 platforms = ["ios", "android"]
 org = "com.galis"
@@ -16,7 +16,7 @@ product = "plantscan app"
 dev = ["flet-cli", "flet-desktop", "flet-web"]
 
 [tool.flet.android]
-splash.image = "assets/icons/fruits.png"
+splash.image = "icons/fruits.png"
 target_arch = ["arm64-v8a", "x86_64"]
 
 [tool.flet.android.permission]
