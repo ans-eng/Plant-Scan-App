@@ -7,9 +7,9 @@
 
 ## 📖 Tentang Proyek
 
-**PlantScan App** adalah aplikasi seluler/lintas platform yang dirancang untuk membantu petani, penghobi tanaman, maupun peneliti agrikultur dalam mendeteksi kondisi kesehatan dan penyakit tanaman secara cepat dan akurat melalui pemindaian citra daun.
+**PlantScan App** adalah aplikasi seluler/lintas platform yang dirancang untuk membantu petani atau penghobi tanaman dalam mendeteksi kondisi kesehatan dan penyakit tanaman secara cepat dan akurat melalui pemindaian citra daun.
 
-Dibangun sepenuhnya menggunakan bahasa pemrograman **Python** dengan antarmuka modern berbasis **Flet**, aplikasi ini mengintegrasikan pemrosesan citra dan model pembelajaran mesin (*Machine Learning*) untuk memberikan diagnosis instan beserta rekomendasi penanganan yang komprehensif.
+Dibangun sepenuhnya menggunakan bahasa pemrograman **Python** dengan antarmuka modern berbasis **Flet**, aplikasi ini mengintegrasikan pemrosesan citra dan model pembelajaran mesin **(*MobileNetV2*)** untuk memberikan diagnosis instan beserta rekomendasi penanganan yang komprehensif.
 
 ---
 
@@ -34,10 +34,10 @@ Dibangun sepenuhnya menggunakan bahasa pemrograman **Python** dengan antarmuka m
 
 | Halaman Beranda | Pemindaian Daun (Scanner) | Hasil Diagnosis |
 | :---: | :---: | :---: |
-| <img src="assets/screenshots/home.jpg" width="250" alt="Halaman Beranda"/> | <img src="assets/screenshots/scan.jpg" width="250" alt="Pemindaian Daun"/> | <img src="assets/screenshots/diagnosis.jpg" width="250" alt="Hasil Diagnosis"/> |
+| <img src="assets/images/image1.jpg" width="250" alt="Halaman Beranda"/> | <img src="assets/images/image2.jpg" width="250" alt="Pemindaian Daun"/> | <img src="assets/images/image3.jpg" width="250" alt="Hasil Diagnosis"/> |
 | *Pemilihan kategori tanaman* | *Pengambilan citra daun* | *Detail diagnosis & pencegahan* |
 
-*(Catatan: Pastikan Anda menyimpan gambar tangkapan layar pada folder `assets/screenshots/` atau sesuaikan path gambar di atas dengan struktur repositori Anda).*
+*(Catatan: Pastikan Anda menyimpan gambar tangkapan layar pada folder `assets/data/` atau sesuaikan path gambar di atas dengan struktur repositori Anda).*
 
 ---
 
@@ -45,8 +45,8 @@ Dibangun sepenuhnya menggunakan bahasa pemrograman **Python** dengan antarmuka m
 
 * **Bahasa Pemrograman:** [Python](https://www.python.org/)
 * **UI Framework:** [Flet](https://flet.dev/) (Flutter untuk Python)
-* **Machine Learning / Deep Learning:** TensorFlow / Keras / PyTorch / TFLite *(sesuaikan dengan library model Anda)*
-* **Pengolahan Citra:** OpenCV / Pillow (PIL) / NumPy
+* **Machine Learning / Deep Learning:** MobileNetV2.onnx
+* **Pengolahan Citra:** flet-camera
 
 ---
 
@@ -59,7 +59,7 @@ Pastikan Anda telah menginstal **Python 3.8** atau versi yang lebih baru di sist
 
 ### 2. Kloning Repositori
 ```bash
-git clone https://github.com/username-anda/plantscan-app.git
+git clone https://github.com/ans-eng/plantscan-app.git
 cd plantscan-app
 ```
 
@@ -78,7 +78,7 @@ source venv/bin/activate
 ```bash
 pip install -r requirements.txt
 ```
-*(Jika belum memiliki `requirements.txt`, pastikan minimal `flet`, `numpy`, `pillow`, dan library ML Anda sudah terinstal).*
+*(Jika belum memiliki `requirements.txt`, pastikan minimal `flet`, `numpy`, `flet-camera`, `pillow`, dan library ML Anda sudah terinstal).*
 
 ### 5. Jalankan Aplikasi
 ```bash
@@ -135,15 +135,20 @@ build/apk/app-release.apk
 ## 📂 Struktur Direktori
 
 ```text
-plantscan-app/
-├── assets/                 # Ikon, gambar ilustrasi, dan tangkapan layar
-│   └── screenshots/
-├── models/                 # File model Machine Learning (.h5 / .tflite / .pkl)
-├── pages/                  # Modul halaman UI (Beranda, Kamera, Diagnosis)
-├── utils/                  # Fungsi bantuan (preprocessing gambar, database penyakit)
+plantScan_app/
+├── assets/                 # Ikon, gambar prediksi, dan tangkapan layar
+│   └── data/
+│   └── icons/
+│   └── images/
+├── database/
+├── models/                 # File model Machine Learning (.onnx)
+├── services/                  # Fungsi bantuan (preprocessing gambar, database penyakit)
+├── src/                  # Modul halaman UI (Beranda, kamera)
 ├── main.py                 # Entry point utama aplikasi Flet
+├── pyproject.toml          # Konfigurasi metadata, dependensi, dll
 ├── requirements.txt        # Daftar pustaka Python yang dibutuhkan
-└── README.md               # Dokumentasi proyek
+├── README.md               # Dokumentasi proyek
+└── state.py                # Menyimpan data global
 ```
 
 ---
@@ -159,7 +164,3 @@ Kontribusi sangat terbuka untuk pengembangan aplikasi ini ke depannya (seperti p
 5. Buat *Pull Request*.
 
 ---
-
-## 📄 Lisensi
-
-Didistribusikan di bawah Lisensi MIT. Lihat `LICENSE` untuk informasi lebih lanjut.
