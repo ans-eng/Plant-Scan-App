@@ -1,8 +1,8 @@
 [project]
 name = "PlantScan App"
 version = "1.0.0"
-requires-python = ">=3.10"
-dependencies = ["flet==0.86.3", "flet-camera==0.86.3", "pillow==12.3.0", "urllib3==2.7.0", "onnxruntime==1.29.0", "numpy==2.5.1", "python-dotenv==1.2.2"]
+requires-python = ">=3.12"
+dependencies = ["flet==0.86.3", "flet-camera==0.86.3", "pillow==12.2.0", "urllib3==2.7.0", "onnxruntime==1.27.0", "numpy==2.4.6", "python-dotenv==1.2.2"]
 
 [tool.flet]
 assets_dir = "assets"
@@ -16,7 +16,8 @@ product = "plantscan app"
 dev = ["flet-cli", "flet-desktop", "flet-web"]
 
 [tool.flet.android]
-splash = "assets/icons/fruits.png"
+splash.image = "assets/icons/fruits.png"
+target_arch = ["arm64-v8a", "x86_64"]
 
 [tool.flet.android.permission]
 "android.permission.CAMERA" = true
